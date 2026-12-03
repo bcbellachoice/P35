@@ -20,7 +20,7 @@
    ========================================================== */
 window.BELLA_CONFIG = {
   /* ID do pixel da Meta. Vazio = nada e enviado. */
-  pixelId: "",
+  pixelId: "1470703967850231",
 
   /* Paleta: "sage", "vinho", "crepusculo", "grafite", "rubi", "jade", "lavanda", "rose", "pink", "perola" ou "oceano" */
   tema: "grafite",
@@ -67,7 +67,7 @@ window.BELLA_CONFIG = {
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];if(!id)return;t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  if (id) { fbq('init', id); fbq('track', 'PageView'); }
+  if (id) { fbq('init', id); fbq('track', 'PageView', { produto_tag: '#macacao-pantalona', codigo: 'P35', plataforma: 'Mercado Livre' }); }
   fbq('trackCustom', 'tela produto #macacao-pantalona');
 })();
 </script>
@@ -544,6 +544,9 @@ h2 { font-size:1.75rem; margin-bottom:16px; }
       a.querySelector("[data-texto-botao]").textContent = "Esgotado. Avise-me pelo Instagram";
     } else a.href = C.linkCompra || "#";
     a.addEventListener("click", function () {
+      if (!esgotado && typeof window.fbq === "function") window.fbq("track", "InitiateCheckout", {
+        plataforma: "Mercado Livre", content_category: "Mercado Livre", content_name: "macacao pantalona duna", content_ids: ["P35"],
+        produto_tag: "#macacao-pantalona", cor: corAtual ? corAtual.nome : "", value: preco, currency: "BRL" });
       evento(esgotado ? "clique esgotado #macacao-pantalona" : "clique comprar " + a.getAttribute("data-comprar") + " #macacao-pantalona",
         { produto: "macacao pantalona duna", cor: corAtual ? corAtual.nome : "", preco: preco });
     });
